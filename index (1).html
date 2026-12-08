@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тест: наука и образование в России XVIII века</title>
+<meta name="claude:search" content="Тест по истории России XVIII века: наука, изобретатели, экспедиции, школьная реформа 1780-х и женское образование. Десять вопросов с вариантами ответов и пояснениями после каждого. Светлое оформление в сине-серых тонах, подходит для подготовки к уроку или экзамену.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eaeff5;--card:#fbfcfe;--ink:#14233b;--muted:#586a85;--line:#c9d3e1;
+  --accent:#27468a;--accent-ink:#fff;--ok:#1f7a4f;--ok-bg:#dff1e7;--bad:#a8323f;--bad-bg:#f7e1e3;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1826;--card:#172336;--ink:#e6ecf5;--muted:#9fb0c8;--line:#2b3b55;
+    --accent:#8fb0f2;--accent-ink:#0f1826;--ok:#6fd1a0;--ok-bg:#16382a;--bad:#f09aa4;--bad-bg:#40202a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1826;--card:#172336;--ink:#e6ecf5;--muted:#9fb0c8;--line:#2b3b55;
+  --accent:#8fb0f2;--accent-ink:#0f1826;--ok:#6fd1a0;--ok-bg:#16382a;--bad:#f09aa4;--bad-bg:#40202a;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "PT Sans",system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:24px 18px 48px}
+h1{font:700 28px/1.2 "PT Serif",Georgia,serif;margin:0 0 8px}
+h2{font:700 22px/1.3 "PT Serif",Georgia,serif;margin:0 0 18px}
+.lead{color:var(--muted);margin:0 0 24px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.count{color:var(--muted);font-size:15px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 18px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+.note{margin:16px 0 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0}
+.btn{font:700 17px "PT Sans",sans-serif;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px 22px;margin-top:18px;cursor:pointer}
+.score{font:700 54px/1 "PT Serif",Georgia,serif;margin:6px 0 10px}
+.review{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.review li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.review b{flex:none;width:1.4em}
+.review .y b{color:var(--ok)}.review .n b{color:var(--bad)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Наука и образование в России XVIII века</h1>
+  <p class="lead">Десять вопросов по докладу. После каждого ответа вы увидите пояснение.</p>
+
+  <section id="quiz" class="card" hidden>
+    <div class="bar"><i id="fill"></i></div>
+    <p class="count" id="count"></p>
+    <h2 id="q"></h2>
+    <ul class="opts" id="opts"></ul>
+    <p class="note" id="note" hidden></p>
+    <button class="btn" id="next" hidden></button>
+  </section>
+
+  <section id="start" class="card">
+    <p style="margin-top:0">Вы проверите себя на темах: Ломоносов и академическая наука, изобретатели, экспедиции, школьная реформа 1780-х годов и Смольный институт.</p>
+    <button class="btn" id="go" style="margin-top:6px">Начать тест</button>
+  </section>
+
+  <section id="end" class="card" hidden>
+    <h2>Ваш результат</h2>
+    <p class="score" id="score"></p>
+    <p id="verdict" style="margin:0"></p>
+    <ul class="review" id="review"></ul>
+    <button class="btn" id="again">Пройти ещё раз</button>
+  </section>
+</main>
+
+<script>
+const Q=[
+{q:"В каком году открылась Петербургская академия наук?",o:["1703","1725","1755","1764"],a:1,e:"Академия была открыта в 1725 году, после смерти Петра I, по его замыслу."},
+{q:"Какое открытие сделал Ломоносов в 1761 году?",o:["Закон сохранения энергии","Атмосферу Венеры","Спутники Юпитера","Периодическую систему"],a:1,e:"Наблюдая прохождение Венеры по диску Солнца, он обнаружил у планеты атмосферу."},
+{q:"По инициативе Ломоносова в 1755 году был основан…",o:["Смольный институт","Академический университет в Петербурге","Московский университет","Кадетский корпус"],a:2,e:"Московский университет стал первым в России и принимал людей разных сословий."},
+{q:"Кто написал «Описание земли Камчатки» (1756)?",o:["Степан Крашенинников","Георг Рихман","Витус Беринг","Пётр Паллас"],a:0,e:"Крашенинников был первым русским академиком-натуралистом."},
+{q:"Какое изобретение связано с именем Андрея Нартова?",o:["Паровая машина","Токарно-копировальный станок","Яичные часы","Проект моста через Неву"],a:1,e:"Нартов был механиком Петра I и создал станок с механическим суппортом."},
+{q:"Кто построил первую в России двухцилиндровую паровую машину непрерывного действия?",o:["Иван Кулибин","Андрей Нартов","Иван Ползунов","Михаил Ломоносов"],a:2,e:"Ползунов работал на Алтае. Машину запустили в 1766 году, уже после его смерти."},
+{q:"Кто руководил Великой Северной экспедицией 1733–1743 годов?",o:["Семён Челюскин","Витус Беринг","Иван Кирилов","Василий Татищев"],a:1,e:"Беринг возглавил экспедицию, участники описали северное побережье России и достигли Америки."},
+{q:"Какой документ в 1786 году лёг в основу системы общеобразовательной школы?",o:["Табель о рангах","Устав народным училищам","Жалованная грамота городам","Генеральный регламент"],a:1,e:"«Устав народным училищам в Российской империи» ввёл главные и малые народные училища."},
+{q:"Сколько лет учились в главном народном училище губернского города?",o:["Два года","Три года","Четыре года","Семь лет"],a:2,e:"В губернских городах курс был четырёхлетним, в уездных малых училищах — двухлетним."},
+{q:"Кто был автором проекта Смольного института, открытого в 1764 году?",o:["Фёдор Янкович де Мириево","Иван Бецкой","Дмитрий Левицкий","Леонард Эйлер"],a:1,e:"Иван Бецкой разработал проект Воспитательного общества благородных девиц. Янкович организовал школьную реформу."}
+];
+const $=id=>document.getElementById(id);
+let i=0,score=0,log=[];
+function show(id){["start","quiz","end"].forEach(s=>$(s).hidden=s!==id)}
+function start(){i=0;score=0;log=[];show("quiz");render()}
+function render(){
+  const x=Q[i];
+  $("count").textContent="Вопрос "+(i+1)+" из "+Q.length;
+  $("fill").style.width=(i/Q.length*100)+"%";
+  $("q").textContent=x.q;
+  $("note").hidden=true;$("next").hidden=true;
+  const ul=$("opts");ul.innerHTML="";
+  x.o.forEach((t,k)=>{
+    const li=document.createElement("li"),b=document.createElement("button");
+    b.className="opt";b.type="button";b.textContent=t;
+    b.onclick=()=>pick(k);li.appendChild(b);ul.appendChild(li);
+  });
+}
+function pick(k){
+  const x=Q[i],bs=[...document.querySelectorAll(".opt")];
+  bs.forEach((b,n)=>{b.disabled=true;if(n===x.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
+  const right=k===x.a;if(right)score++;log.push(right);
+  $("note").textContent=(right?"Верно. ":"Неверно. ")+x.e;$("note").hidden=false;
+  $("fill").style.width=((i+1)/Q.length*100)+"%";
+  const n=$("next");n.textContent=i<Q.length-1?"Следующий вопрос":"Показать результат";n.hidden=false;n.focus();
+}
+$("next").onclick=()=>{if(i<Q.length-1){i++;render()}else finish()};
+function finish(){
+  show("end");
+  $("score").textContent=score+" из "+Q.length;
+  const p=score/Q.length;
+  $("verdict").textContent=p>=0.9?"Отличный результат: тема освоена.":p>=0.7?"Хороший результат. Повторите вопросы, где были ошибки.":p>=0.5?"Неплохо, но стоит перечитать доклад.":"Перечитайте доклад и попробуйте ещё раз.";
+  $("review").innerHTML=Q.map((x,n)=>'<li class="'+(log[n]?"y":"n")+'"><b>'+(log[n]?"✓":"✗")+"</b><span></span></li>").join("");
+  [...document.querySelectorAll("#review span")].forEach((s,n)=>s.textContent=Q[n].q);
+}
+$("go").onclick=start;$("again").onclick=start;
+</script>
+</body>
+</html>
